@@ -1,0 +1,3 @@
+# LumaShade
+Client-side Fabric 1.20.1 lightweight terrain shading experiment. Uses existing vertex lighting and ambient occlusion, with directional warm highlights and darker low-light areas. No shadow map, moving sun shadows, reflections or screen-space effects. Vanilla terrain shader path only; Sodium and Iris may bypass it. Not a Luxium replica.
+Build: GitHub Actions > Build LumaShade > Run workflow. Download the artifact, extract the jar, put it in the instance mods folder. Requires Fabric Loader 0.15.11+ and Java 17. Enable smooth lighting. Use vanilla renderer first; shader packs and alternate renderers may conflict. Mobile GL wrappers may not support the shader path.
