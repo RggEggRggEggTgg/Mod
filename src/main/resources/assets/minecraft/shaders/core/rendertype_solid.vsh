@@ -14,14 +14,18 @@ uniform int FogShape;
 out float vertexDistance;
 out vec4 vertexColor;
 out vec2 texCoord0;
-out vec4 normal;
 out float sunFacing;
+out float blockLightLevel;
+out float skyLightLevel;
 void main() {
     vec3 pos = Position + ChunkOffset;
     gl_Position = ProjMat * ModelViewMat * vec4(pos, 1.0);
     vertexDistance = fog_distance(ModelViewMat, pos, FogShape);
     vertexColor = Color * minecraft_sample_lightmap(Sampler2, UV2);
     texCoord0 = UV0;
-    normal = ProjMat * ModelViewMat * vec4(Normal, 0.0);
-    sunFacing = max(dot(normalize(Normal), normalize(vec3(0.65, 0.85, 0.35))), 0.0);
+    vec3 viewNormal = mat3(ModelViewMat) * Normal;
+    sunFacing = max(dot(normalize(viewNormal), normalize(vec3(0.35, 0.85, 0.40))), 0.0);
+    // Lightmap UVs are packed in 16-step units (0..240).
+    blockLightLevel = clamp(float(UV2.x) / 240.0, 0.0, 1.0);
+    skyLightLevel = clamp(float(UV2.y) / 240.0, 0.0, 1.0);
 }
